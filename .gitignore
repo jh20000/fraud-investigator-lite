@@ -1,0 +1,6 @@
+# Locally exported notebook model, derived sample data and labels
+model_assets/
+fraud_ml_integration.zip
+fraud_ml_outputs/
+__pycache__/
+*.pyc

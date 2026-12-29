@@ -10,6 +10,16 @@ st.set_page_config(
 )
 
 
+from ml_demo import render_ml_demo, local_assets_ready
+
+mode = st.sidebar.radio(
+    "실행 모드", ["실제 ML 모델", "기존 시연 (샘플 점수)"],
+    index=0 if local_assets_ready() else 1,
+)
+if mode == "실제 ML 모델":
+    render_ml_demo()
+    st.stop()
+
 DEMO_CASES = [
     {
         "case_title": "Case 01. 해외 심야 고액 결제",
