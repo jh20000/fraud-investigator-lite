@@ -6,21 +6,20 @@ JB금융그룹 Fin:AI Challenge 예선 MVP를 바탕으로 한 카드 이상거�
 
 ```bash
 pip install -r requirements.txt
-# 학습 완료 ZIP의 내용물을 model_assets/ 디렉터리에 압축 해제
-# 예: python -m zipfile -e fraud_ml_integration.zip model_assets
 streamlit run app.py
 ```
 
-학습 모델, 거래 샘플 및 평가 자료는 공개 레포에 포함하지 않습니다. 로컬에서 준비한 파일을 model_assets/ 폴더에 두면 실제 ML 모드를 실행할 수 있습니다. 이 폴더는 .gitignore로 제외됩니다. 모델 파일이 없으면 기존 시연 모드가 기본으로 열립니다.
+학습 모델과 합성 시연용 피처가 포함되어 있어 별도의 원본 데이터 다운로드 없이 실행할 수 있습니다. 원본 거래 CSV, 고객 식별 정보, 전체 거래 예측 결과 및 가맹점 전체 프로필은 포함하지 않습니다.
 
 사이드바 실행 모드에서 **실제 ML 모델** 또는 **기존 시연 (샘플 점수)** 를 선택할 수 있습니다. 기존 시연은 고정된 샘플 점수 및 근거를 보여주는 원래 MVP입니다.
 
 ## 실제 ML 모델 (개인 재현)
 
-- 공개 합성 카드 거래 데이터와 시간 기반 history/fit/validation/test 분리.
+- 데이터 출처: [Kaggle – Credit Card Transactions Fraud Detection Dataset (Kartik Shenoy)](https://www.kaggle.com/datasets/kartik2112/fraud-detection), Sparkov 기반 합성 거래 데이터, CC0: Public Domain.
+- 시간 기반 history/fit/validation/test 분리.
 - 최근 30일 고객 통계 및 학습 이전 history의 가맹점 위험도 등 16개 피처.
-- LightGBM 4.5.0, 검증 구간에서 선정한 임계값을 피처 명세에서 읽어 사용합니다.
-- 전체 테스트 지표는 로컬 ml_metrics.csv에서 읽어 표시합니다.
+- LightGBM 4.5.0 (400개 트리), 검증 구간에서 선정한 임계값 0.9829217을 피처 명세에서 읽어 사용합니다.
+- 전체 테스트 555,719건: ROC-AUC 0.99654, AP 0.85511, Precision 0.86775, Recall 0.71888, F1 0.78633. 결과는 ml_metrics.csv에서 읽어 표시합니다.
 - 12개 시연 거래의 미리 계산된 피처를 모델에 입력하여 실제 추론하고, 거래별 TreeSHAP 기여도를 표시합니다.
 - 클래스 가중치가 적용된 점수는 보정된 확률이 아닙니다.
 
@@ -28,10 +27,9 @@ streamlit run app.py
 app.py                     실행 모드 선택 및 기존 MVP
 ml_demo.py                 실제 ML 시연 화면
 ml_scorer.py               모델 로딩, 피처 검사 및 추론
-model_assets/              로컬에만 설치 (Git 제외)
-  model.txt                학습 모델 (model.txt.gz도 허용)
+model_assets/              공개 합성 데이터 기반 최소 시연 자료
+  model.txt.gz             학습 모델 (gzip 압축)
   feature_schema.json      피처 순서, 범주, 검증 임계값
-  merchant_profile.csv     초기 history의 가맹점 통계
   demo_transactions.csv    합성 테스트 거래 12건의 피처
   demo_labels.csv          평가 전용 라벨 (추론에 미사용)
   ml_metrics.csv           검증 및 테스트 성능
