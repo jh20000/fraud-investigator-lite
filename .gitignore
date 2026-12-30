@@ -1,0 +1,13 @@
+# Only the explicitly selected synthetic model/demo assets are tracked
+model_assets/*
+!model_assets/model.txt.gz
+!model_assets/feature_schema.json
+!model_assets/demo_transactions.csv
+!model_assets/demo_labels.csv
+!model_assets/ml_metrics.csv
+fraudTrain.csv
+fraudTest.csv
+fraud_ml_integration.zip
+fraud_ml_outputs/
+__pycache__/
+*.pyc
